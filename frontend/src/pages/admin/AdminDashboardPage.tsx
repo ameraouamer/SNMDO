@@ -71,30 +71,30 @@ export const AdminDashboardPage: React.FC<Props> = ({
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-white/8">
         <div>
-          <h2 className="text-xl font-bold text-slate-100">
+          <h2 className="text-lg sm:text-xl font-bold text-slate-100">
             Console d'Administration Système & Surveillance
           </h2>
           <p className="text-xs text-slate-400 mt-0.5">
             Supervision de l'infrastructure, gestion des comptes et santé opérationnelle
           </p>
         </div>
-        <Button variant="outline" size="sm" onClick={fetchData} title="Rafraîchir">
+        <Button variant="outline" size="sm" onClick={fetchData} title="Rafraîchir" className="self-start sm:self-auto">
           <RotateCcw className="w-3.5 h-3.5 mr-1.5" />
           Actualiser
         </Button>
       </div>
 
       {/* System Health Banner */}
-      <div className="bg-[#0d1f17] border border-emerald-500/20 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="bg-[#0d1f17] border border-emerald-500/20 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center space-x-3 rtl:space-x-reverse">
-          <div className="relative">
+          <div className="relative shrink-0">
             <div className="p-2.5 bg-emerald-500/20 text-emerald-400 rounded-xl">
               <HeartPulse className="w-5 h-5" />
             </div>
             <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-400 rounded-full animate-pulse" />
           </div>
-          <div>
-            <div className="flex items-center space-x-2 rtl:space-x-reverse">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
               <span className="font-bold text-emerald-300 text-sm">
                 État du Système : Opérationnel
               </span>
@@ -108,18 +108,18 @@ export const AdminDashboardPage: React.FC<Props> = ({
           </div>
         </div>
 
-        <div className="flex space-x-2 rtl:space-x-reverse">
-          <Button variant="outline" size="sm" onClick={onNavigateUsers}>
+        <div className="flex flex-wrap gap-2 w-full sm:w-auto">
+          <Button variant="outline" size="sm" onClick={onNavigateUsers} className="flex-1 sm:flex-none justify-center">
             Gérer les utilisateurs
           </Button>
-          <Button variant="outline" size="sm" onClick={onNavigateServices}>
+          <Button variant="outline" size="sm" onClick={onNavigateServices} className="flex-1 sm:flex-none justify-center">
             Gérer les services
           </Button>
         </div>
       </div>
 
       {/* KPI Cards */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {loading ? (
           <>
             <SkeletonCard />

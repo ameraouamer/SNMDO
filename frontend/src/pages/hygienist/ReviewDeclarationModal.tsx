@@ -66,7 +66,7 @@ export const ReviewDeclarationModal: React.FC<ReviewModalProps> = ({
       <form onSubmit={handleSubmit} className="space-y-5 text-xs">
         {/* Quick dossier summary card */}
         <div className="bg-[#121622] border border-white/[0.08] p-4 rounded-xl space-y-2.5 shadow-inner">
-          <div className="flex justify-between items-start">
+          <div className="flex flex-col sm:flex-row justify-between items-start gap-2">
             <div>
               <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">
                 Pathologie Notifiée
@@ -75,7 +75,7 @@ export const ReviewDeclarationModal: React.FC<ReviewModalProps> = ({
                 {declaration.disease_name || declaration.disease_code}
               </h4>
             </div>
-            <div className="text-end">
+            <div className="sm:text-end">
               <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">
                 Service Source
               </span>
@@ -123,7 +123,7 @@ export const ReviewDeclarationModal: React.FC<ReviewModalProps> = ({
           <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
             Décision épidémiologique *
           </label>
-          <div className="grid grid-cols-3 gap-2.5">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             {/* Approve */}
             <button
               type="button"
@@ -204,7 +204,7 @@ export const ReviewDeclarationModal: React.FC<ReviewModalProps> = ({
         </div>
 
         {/* Modal actions */}
-        <div className="flex items-center justify-end space-x-2.5 rtl:space-x-reverse pt-3 border-t border-white/[0.08]">
+        <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2.5 pt-3 border-t border-white/[0.08]">
           <Button type="button" variant="secondary" onClick={onClose} disabled={loading}>
             Annuler
           </Button>

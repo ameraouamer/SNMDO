@@ -47,7 +47,7 @@ export const Step4Review: React.FC<Step4Props> = ({
             <User className="w-3.5 h-3.5 text-brand-400" />
             <span>1. Patient & Service Déclarant</span>
           </h4>
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
             <div className="bg-white/[0.02] p-2.5 rounded-lg border border-white/[0.04]">
               <span className="text-slate-500 text-[10px] uppercase block">Service</span>
               <span className="font-semibold text-slate-200">{user?.service?.name || 'N/A'}</span>
@@ -73,7 +73,7 @@ export const Step4Review: React.FC<Step4Props> = ({
             <Activity className="w-3.5 h-3.5 text-emerald-400" />
             <span>2. Données Cliniques & MDO</span>
           </h4>
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
             <div className="bg-white/[0.02] p-2.5 rounded-lg border border-white/[0.04]">
               <span className="text-slate-500 text-[10px] uppercase block">Maladie MDO</span>
               <span className="font-bold text-brand-300">
@@ -122,7 +122,7 @@ export const Step4Review: React.FC<Step4Props> = ({
             <MapPin className="w-3.5 h-3.5 text-amber-400" />
             <span>3. Épidémiologie & Localisation</span>
           </h4>
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
             <div className="bg-white/[0.02] p-2.5 rounded-lg border border-white/[0.04]">
               <span className="text-slate-500 text-[10px] uppercase block">Wilaya / Commune</span>
               <span className="font-semibold text-slate-200">

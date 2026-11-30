@@ -93,29 +93,80 @@ export const UserManagementPage: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <div className="flex items-center justify-between pb-5 border-b border-white/8">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-white/8">
         <div>
-          <h2 className="text-xl font-bold text-slate-100">
+          <h2 className="text-lg sm:text-xl font-bold text-slate-100">
             Gestion des Utilisateurs & Rôles
           </h2>
           <p className="text-xs text-slate-400 mt-0.5">
             Création de comptes, affectation des services et attribution des habilitations
           </p>
         </div>
-        <div className="flex items-center space-x-2 rtl:space-x-reverse">
+        <div className="flex items-center gap-2">
           <Button variant="outline" size="sm" onClick={fetchData} title="Rafraîchir">
             <RotateCcw className="w-3.5 h-3.5" />
           </Button>
-          <Button variant="primary" size="sm" onClick={() => setModalOpen(true)}>
+          <Button variant="primary" size="sm" onClick={() => setModalOpen(true)} className="flex-1 sm:flex-none justify-center">
             <UserPlus className="w-4 h-4 mr-1.5" />
             Nouvel Utilisateur
           </Button>
         </div>
       </div>
 
-      {/* Users Table */}
+      {/* Users List (Mobile Cards + Desktop Table) */}
       <div className="bg-[#161b27] border border-white/8 rounded-xl overflow-hidden">
-        <div className="overflow-x-auto">
+        {/* Mobile Card List */}
+        <div className="md:hidden divide-y divide-white/5">
+          {loading ? (
+            <div className="p-4 space-y-3 animate-pulse">
+              {[1, 2, 3].map((i) => (
+                <div key={i} className="space-y-2 py-2">
+                  <div className="h-4 w-32 bg-white/10 rounded" />
+                  <div className="h-3 w-48 bg-white/5 rounded" />
+                </div>
+              ))}
+            </div>
+          ) : users.length === 0 ? (
+            <div className="px-4 py-12 text-center">
+              <div className="flex flex-col items-center space-y-2">
+                <Users className="w-8 h-8 text-slate-600" />
+                <p className="text-slate-500 text-xs">Aucun utilisateur trouvé</p>
+              </div>
+            </div>
+          ) : (
+            users.map((u) => (
+              <div key={u.id} className="p-4 space-y-2.5 text-xs">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-semibold text-slate-100 text-sm truncate">
+                    {u.full_name}
+                  </span>
+                  <span
+                    className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase shrink-0 ${roleBadgeClass(u.role)}`}
+                  >
+                    {u.role}
+                  </span>
+                </div>
+                <p className="text-slate-400 truncate">{u.email}</p>
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px]">
+                  <span className="text-slate-400">
+                    {u.service?.name || 'Aucun service'}
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <span className="bg-emerald-500/15 text-emerald-300 border border-emerald-500/25 px-2 py-0.5 rounded text-[10px] font-semibold">
+                      Actif
+                    </span>
+                    <span className="text-slate-500 font-mono">
+                      {new Date(u.created_at).toLocaleDateString()}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+
+        {/* Desktop Table */}
+        <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-xs">
             <thead>
               <tr className="bg-white/3 border-b border-white/8">
@@ -270,7 +321,7 @@ export const UserManagementPage: React.FC = () => {
             </div>
           )}
 
-          <div className="flex items-center justify-end space-x-2 rtl:space-x-reverse pt-4 border-t border-white/8">
+          <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2 pt-4 border-t border-white/8">
             <Button
               type="button"
               variant="secondary"

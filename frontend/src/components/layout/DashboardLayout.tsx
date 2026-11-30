@@ -27,9 +27,15 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
     }
   });
 
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchModalOpen, setSearchModalOpen] = useState(false);
   const [shortcutsModalOpen, setShortcutsModalOpen] = useState(false);
   const [profileModalOpen, setProfileModalOpen] = useState(false);
+
+  const handleNavigate = (tab: string) => {
+    setMobileMenuOpen(false);
+    onNavigate(tab);
+  };
 
   const handleToggle = () => {
     setSidebarCollapsed((prev) => {
@@ -83,13 +89,15 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
   }, []);
 
   return (
-    <div className="flex h-screen overflow-hidden bg-[#0f1117]">
-      {/* Sidebar with top-left logo and bar toggle icon */}
+    <div className="flex h-screen h-dvh overflow-hidden bg-[#0f1117]">
+      {/* Sidebar with top-left logo and bar toggle icon (desktop + mobile drawer) */}
       <Sidebar
         currentTab={currentTab}
-        onNavigate={onNavigate}
+        onNavigate={handleNavigate}
         collapsed={sidebarCollapsed}
         onToggle={handleToggle}
+        mobileOpen={mobileMenuOpen}
+        onCloseMobile={() => setMobileMenuOpen(false)}
       />
 
       {/* Main area */}
@@ -97,6 +105,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
         {/* Top Navbar */}
         <Navbar
           onToggleSidebar={handleToggle}
+          onOpenMobileMenu={() => setMobileMenuOpen(true)}
           sidebarCollapsed={sidebarCollapsed}
           onOpenSearch={() => setSearchModalOpen(true)}
           onOpenProfile={() => setProfileModalOpen(true)}
@@ -104,7 +113,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
         />
 
         {/* Scrollable main content */}
-        <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
+        <main className="flex-1 overflow-y-auto overflow-x-hidden p-3.5 sm:p-6 lg:p-8">
           {children}
         </main>
 
@@ -116,7 +125,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
       <GlobalSearchModal
         isOpen={searchModalOpen}
         onClose={() => setSearchModalOpen(false)}
-        onNavigate={onNavigate}
+        onNavigate={handleNavigate}
       />
 
       {/* User Profile & Permissions Modal */}

@@ -91,7 +91,7 @@ export const HygienistDashboardPage: React.FC<Props> = ({ onGoToPrint }) => {
             <span className="p-1 rounded bg-emerald-500/10 text-emerald-400">
               <Shield className="w-4 h-4" />
             </span>
-            <h2 className="text-xl font-bold tracking-tight text-slate-100">
+            <h2 className="text-lg sm:text-xl font-bold tracking-tight text-slate-100">
               Bureau d'Hygiène Hospitalière — File de Triage & Instruction
             </h2>
           </div>
@@ -100,8 +100,8 @@ export const HygienistDashboardPage: React.FC<Props> = ({ onGoToPrint }) => {
           </p>
         </div>
 
-        <div className="flex items-center space-x-2.5 rtl:space-x-reverse">
-          <Button variant="secondary" size="sm" onClick={fetchData} title="Rafraîchir">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
+          <Button variant="secondary" size="sm" onClick={fetchData} title="Rafraîchir" className="flex-1 sm:flex-none justify-center">
             <RotateCcw
               className={`w-3.5 h-3.5 mr-1.5 ${refreshing ? 'animate-spin text-emerald-400' : ''}`}
             />
@@ -112,7 +112,7 @@ export const HygienistDashboardPage: React.FC<Props> = ({ onGoToPrint }) => {
             variant="primary"
             size="sm"
             onClick={onGoToPrint}
-            className="bg-emerald-600 hover:bg-emerald-500 text-white shadow-glow-brand"
+            className="flex-1 sm:flex-none justify-center bg-emerald-600 hover:bg-emerald-500 text-white shadow-glow-brand"
           >
             <Printer className="w-4 h-4 mr-1.5" />
             <span>{t('print_bulletin')}</span>
@@ -121,7 +121,7 @@ export const HygienistDashboardPage: React.FC<Props> = ({ onGoToPrint }) => {
       </div>
 
       {/* KPI Stats Cards */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {/* Pending Submitted */}
         <div className="bg-[#161b27] border border-white/[0.08] rounded-2xl p-4 shadow-card hover:border-white/[0.16] transition-all">
           <div className="flex items-center justify-between">
@@ -223,7 +223,7 @@ export const HygienistDashboardPage: React.FC<Props> = ({ onGoToPrint }) => {
           <div className="flex items-center space-x-1.5 rtl:space-x-reverse text-xs overflow-x-auto pb-1 md:pb-0">
             <button
               onClick={() => setFilterStatus('triage')}
-              className={`px-3 py-1.5 rounded-lg font-medium transition-all ${
+              className={`px-3 py-1.5 rounded-lg font-medium transition-all shrink-0 ${
                 filterStatus === 'triage'
                   ? 'bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-semibold shadow-sm'
                   : 'text-slate-400 hover:text-slate-200 hover:bg-white/[0.04]'
@@ -234,7 +234,7 @@ export const HygienistDashboardPage: React.FC<Props> = ({ onGoToPrint }) => {
 
             <button
               onClick={() => setFilterStatus('approved')}
-              className={`px-3 py-1.5 rounded-lg font-medium transition-all ${
+              className={`px-3 py-1.5 rounded-lg font-medium transition-all shrink-0 ${
                 filterStatus === 'approved'
                   ? 'bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-semibold shadow-sm'
                   : 'text-slate-400 hover:text-slate-200 hover:bg-white/[0.04]'
@@ -245,7 +245,7 @@ export const HygienistDashboardPage: React.FC<Props> = ({ onGoToPrint }) => {
 
             <button
               onClick={() => setFilterStatus('rejected')}
-              className={`px-3 py-1.5 rounded-lg font-medium transition-all ${
+              className={`px-3 py-1.5 rounded-lg font-medium transition-all shrink-0 ${
                 filterStatus === 'rejected'
                   ? 'bg-rose-500/15 border border-rose-500/30 text-rose-300 font-semibold shadow-sm'
                   : 'text-slate-400 hover:text-slate-200 hover:bg-white/[0.04]'
@@ -256,7 +256,7 @@ export const HygienistDashboardPage: React.FC<Props> = ({ onGoToPrint }) => {
 
             <button
               onClick={() => setFilterStatus('all')}
-              className={`px-3 py-1.5 rounded-lg font-medium transition-all ${
+              className={`px-3 py-1.5 rounded-lg font-medium transition-all shrink-0 ${
                 filterStatus === 'all'
                   ? 'bg-white/[0.10] text-slate-200 font-semibold'
                   : 'text-slate-400 hover:text-slate-200 hover:bg-white/[0.04]'
@@ -267,8 +267,74 @@ export const HygienistDashboardPage: React.FC<Props> = ({ onGoToPrint }) => {
           </div>
         </div>
 
-        {/* Table */}
-        <div className="overflow-x-auto">
+        {/* Mobile Card List */}
+        <div className="md:hidden divide-y divide-white/[0.06]">
+          {triageDeclarations.length === 0 ? (
+            <div className="px-4 py-10">
+              <EmptyState
+                icon={Inbox}
+                title="File de triage vide"
+                description="Aucun dossier n'est en attente d'instruction pour les critères sélectionnés."
+              />
+            </div>
+          ) : (
+            triageDeclarations.map((d) => (
+              <div key={d.id} className="p-4 space-y-3 hover:bg-white/[0.02] transition-colors">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="px-2 py-0.5 rounded bg-brand-500/10 border border-brand-500/20 font-mono text-xs font-semibold text-brand-400">
+                    {d.declaration_code}
+                  </span>
+                  <Badge variant="status" value={d.status} size="sm" dot />
+                </div>
+
+                <div>
+                  <p className="text-sm font-semibold text-slate-100">
+                    {d.disease_name || d.disease_code}
+                  </p>
+                  <p className="text-[11px] text-slate-400">
+                    {d.service?.name || `Service #${d.service_id}`} •{' '}
+                    <span className="font-mono">{d.disease_code}</span>
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+                  <span className="font-mono text-slate-300">
+                    Patient: {d.patient_identifier || 'Anonyme'}
+                  </span>
+                  <span>
+                    {d.submitted_at
+                      ? new Date(d.submitted_at).toLocaleDateString()
+                      : new Date(d.created_at).toLocaleDateString()}
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-2 pt-1">
+                  <Button
+                    variant="secondary"
+                    size="xs"
+                    onClick={() => setSelectedDetailsDec(d)}
+                    className="flex-1 justify-center"
+                  >
+                    <Eye className="w-3.5 h-3.5 mr-1" />
+                    <span>Dossier</span>
+                  </Button>
+                  <Button
+                    variant="primary"
+                    size="xs"
+                    onClick={() => setSelectedReviewDec(d)}
+                    className="flex-1 justify-center bg-emerald-600 hover:bg-emerald-500 shadow-sm"
+                  >
+                    <ShieldCheck className="w-3.5 h-3.5 mr-1" />
+                    <span>Statuer</span>
+                  </Button>
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+
+        {/* Desktop Table */}
+        <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-xs text-start">
             <thead className="bg-white/[0.02] text-slate-400 font-semibold uppercase tracking-wider text-[11px] border-b border-white/[0.06]">
               <tr>

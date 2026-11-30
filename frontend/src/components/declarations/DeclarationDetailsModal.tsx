@@ -143,7 +143,7 @@ export const DeclarationDetailsModal: React.FC<DetailsProps> = ({
             <MapPin className="w-4 h-4 text-emerald-400" />
             <span>Investigation Épidémiologique</span>
           </h4>
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-1">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 pt-1">
             <div className="bg-white/[0.02] p-2.5 rounded-lg border border-white/[0.04]">
               <span className="text-slate-500 text-[10px] uppercase block">Wilaya / Commune</span>
               <span className="font-semibold text-slate-200">

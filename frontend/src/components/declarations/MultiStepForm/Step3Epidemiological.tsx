@@ -124,7 +124,7 @@ export const Step3Epidemiological: React.FC<Step3Props> = ({ formData, onChange 
                 type="button"
                 key={item.val}
                 onClick={() => handleEpiChange('contact_with_case', item.val)}
-                className={`py-2 px-3 rounded-xl border text-xs font-medium text-center transition-all ${
+                className={`py-2 px-2 sm:px-3 rounded-xl border text-[11px] sm:text-xs font-medium text-center transition-all ${
                   epi.contact_with_case === item.val
                     ? 'bg-brand-500/15 border-brand-500/50 text-brand-200 ring-1 ring-brand-500/40'
                     : 'bg-white/[0.02] border-white/[0.08] text-slate-400 hover:bg-white/[0.05] hover:text-slate-200'
@@ -151,7 +151,7 @@ export const Step3Epidemiological: React.FC<Step3Props> = ({ formData, onChange 
                 type="button"
                 key={item.val}
                 onClick={() => handleEpiChange('vaccinated', item.val)}
-                className={`py-2 px-3 rounded-xl border text-xs font-medium text-center transition-all ${
+                className={`py-2 px-2 sm:px-3 rounded-xl border text-[11px] sm:text-xs font-medium text-center transition-all ${
                   epi.vaccinated === item.val
                     ? 'bg-brand-500/15 border-brand-500/50 text-brand-200 ring-1 ring-brand-500/40'
                     : 'bg-white/[0.02] border-white/[0.08] text-slate-400 hover:bg-white/[0.05] hover:text-slate-200'

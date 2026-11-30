@@ -124,13 +124,13 @@ export const NewDeclarationPage: React.FC<NewDeclarationPageProps> = ({
   return (
     <div className="max-w-3xl mx-auto space-y-6">
       {/* Header with back button */}
-      <div className="flex items-center justify-between pb-4 border-b border-white/[0.08]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/[0.08]">
         <div>
           <div className="flex items-center space-x-2 rtl:space-x-reverse">
             <span className="p-1.5 rounded-lg bg-brand-500/10 text-brand-400">
               <FilePlus className="w-5 h-5" />
             </span>
-            <h2 className="text-xl font-bold tracking-tight text-slate-100">
+            <h2 className="text-lg sm:text-xl font-bold tracking-tight text-slate-100">
               {t('new_declaration')}
             </h2>
           </div>
@@ -139,13 +139,13 @@ export const NewDeclarationPage: React.FC<NewDeclarationPageProps> = ({
           </p>
         </div>
 
-        <Button variant="secondary" size="sm" onClick={onCancel}>
+        <Button variant="secondary" size="sm" onClick={onCancel} className="self-start sm:self-auto">
           Annuler
         </Button>
       </div>
 
       {/* Stepper Wizard Indicator */}
-      <div className="grid grid-cols-4 gap-2.5">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5">
         {steps.map((st) => {
           const isDone = step > st.num;
           const isCurrent = step === st.num;
@@ -193,7 +193,7 @@ export const NewDeclarationPage: React.FC<NewDeclarationPageProps> = ({
       )}
 
       {/* Step Content Card */}
-      <div className="bg-[#161b27] border border-white/[0.08] rounded-2xl p-6 sm:p-8 shadow-card">
+      <div className="bg-[#161b27] border border-white/[0.08] rounded-2xl p-4 sm:p-6 md:p-8 shadow-card">
         {step === 1 && (
           <Step1Patient formData={formData} onChange={updateFormData} />
         )}

@@ -136,7 +136,7 @@ export const Step2Clinical: React.FC<Step2Props> = ({ formData, onChange }) => {
         <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2.5">
           Signes cliniques majeurs constatés
         </label>
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
           {commonSymptoms.map((sym) => {
             const isChecked = currentSymptoms.includes(sym.id);
             return (
@@ -178,7 +178,7 @@ export const Step2Clinical: React.FC<Step2Props> = ({ formData, onChange }) => {
 
       {/* Free-text symptoms description */}
       <div className="space-y-1.5">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
           <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider">
             Description libre des symptômes & observations cliniques
           </label>

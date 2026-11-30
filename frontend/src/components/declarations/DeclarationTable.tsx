@@ -102,8 +102,79 @@ export const DeclarationTable: React.FC<TableProps> = ({
         </div>
       </div>
 
-      {/* Main Table */}
-      <div className="overflow-x-auto">
+      {/* Mobile Card List */}
+      <div className="md:hidden divide-y divide-white/[0.06]">
+        {filtered.length === 0 ? (
+          <div className="px-4 py-10">
+            <EmptyState
+              icon={FileText}
+              title="Aucune déclaration trouvée"
+              description={
+                search || statusFilter !== 'ALL'
+                  ? 'Modifiez vos filtres ou termes de recherche pour afficher les résultats.'
+                  : 'Aucune maladie à déclaration obligatoire enregistrée pour le moment.'
+              }
+            />
+          </div>
+        ) : (
+          filtered.map((dec) => (
+            <div key={dec.id} className="p-4 space-y-3 hover:bg-white/[0.02] transition-colors">
+              <div className="flex items-center justify-between gap-2">
+                <span className="px-2 py-0.5 rounded bg-brand-500/10 border border-brand-500/20 font-mono text-xs font-semibold text-brand-400">
+                  {dec.declaration_code}
+                </span>
+                <Badge variant="status" value={dec.status} size="sm" dot />
+              </div>
+
+              <div>
+                <p className="text-sm font-semibold text-slate-100">
+                  {dec.disease_name || dec.disease_code}
+                </p>
+                <span className="text-[11px] text-slate-400 font-mono">
+                  {dec.disease_code}
+                </span>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+                <div className="flex items-center space-x-1.5 rtl:space-x-reverse text-slate-300">
+                  <User className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                  <span>{dec.patient_identifier || 'Anonyme'}</span>
+                </div>
+                <div className="flex items-center space-x-1.5 rtl:space-x-reverse">
+                  <Calendar className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                  <span>{new Date(dec.created_at).toLocaleDateString()}</span>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2 pt-1">
+                <Button
+                  variant="secondary"
+                  size="xs"
+                  onClick={() => onViewDetails(dec)}
+                  className="flex-1 justify-center"
+                >
+                  <Eye className="w-3.5 h-3.5 mr-1" />
+                  <span>Détails</span>
+                </Button>
+                {dec.status === 'draft' && onSubmitDraft && (
+                  <Button
+                    variant="success"
+                    size="xs"
+                    onClick={() => onSubmitDraft(dec.id)}
+                    className="flex-1 justify-center"
+                  >
+                    <Send className="w-3.5 h-3.5 mr-1" />
+                    <span>Soumettre</span>
+                  </Button>
+                )}
+              </div>
+            </div>
+          ))
+        )}
+      </div>
+
+      {/* Desktop Main Table */}
+      <div className="hidden md:block overflow-x-auto">
         <table className="w-full text-xs text-start">
           <thead className="bg-white/[0.02] text-slate-400 font-semibold uppercase tracking-wider text-[11px] border-b border-white/[0.06]">
             <tr>

@@ -52,14 +52,14 @@ export const DirectorDashboardPage: React.FC = () => {
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-white/8">
         <div>
-          <h2 className="text-xl font-bold text-slate-100">
+          <h2 className="text-lg sm:text-xl font-bold text-slate-100">
             Tableau de Bord de Direction & Veille Épidémiologique
           </h2>
           <p className="text-xs text-slate-400 mt-0.5">
             Indicateurs stratégiques et surveillance des maladies à déclaration obligatoire
           </p>
         </div>
-        <Button variant="outline" size="sm" onClick={fetchData} title="Rafraîchir">
+        <Button variant="outline" size="sm" onClick={fetchData} title="Rafraîchir" className="self-start sm:self-auto">
           <RotateCcw
             className={`w-3.5 h-3.5 mr-1.5 transition-transform duration-500 ${rotating ? 'rotate-180' : ''}`}
           />
@@ -68,7 +68,7 @@ export const DirectorDashboardPage: React.FC = () => {
       </div>
 
       {/* KPI Cards */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {loading ? (
           <>
             <SkeletonCard />

@@ -61,29 +61,71 @@ export const ServiceManagementPage: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <div className="flex items-center justify-between pb-5 border-b border-white/8">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-white/8">
         <div>
-          <h2 className="text-xl font-bold text-slate-100">
+          <h2 className="text-lg sm:text-xl font-bold text-slate-100">
             Référentiel des Services Hospitaliers
           </h2>
           <p className="text-xs text-slate-400 mt-0.5">
             Gestion des services et départements émetteurs de déclarations obligatoires
           </p>
         </div>
-        <div className="flex items-center space-x-2 rtl:space-x-reverse">
+        <div className="flex items-center gap-2">
           <Button variant="outline" size="sm" onClick={fetchServices} title="Rafraîchir">
             <RotateCcw className="w-3.5 h-3.5" />
           </Button>
-          <Button variant="primary" size="sm" onClick={() => setModalOpen(true)}>
+          <Button variant="primary" size="sm" onClick={() => setModalOpen(true)} className="flex-1 sm:flex-none justify-center">
             <Plus className="w-4 h-4 mr-1.5" />
             Nouveau Service
           </Button>
         </div>
       </div>
 
-      {/* Services Table */}
+      {/* Services List (Mobile Cards + Desktop Table) */}
       <div className="bg-[#161b27] border border-white/8 rounded-xl overflow-hidden">
-        <div className="overflow-x-auto">
+        {/* Mobile Card List */}
+        <div className="md:hidden divide-y divide-white/5">
+          {loading ? (
+            <div className="p-4 space-y-3 animate-pulse">
+              {[1, 2, 3].map((i) => (
+                <div key={i} className="space-y-2 py-2">
+                  <div className="h-4 w-40 bg-white/10 rounded" />
+                  <div className="h-3 w-24 bg-white/5 rounded" />
+                </div>
+              ))}
+            </div>
+          ) : services.length === 0 ? (
+            <div className="px-4 py-12 text-center">
+              <div className="flex flex-col items-center space-y-2">
+                <Building2 className="w-8 h-8 text-slate-600" />
+                <p className="text-slate-500 text-xs">Aucun service enregistré</p>
+              </div>
+            </div>
+          ) : (
+            services.map((s) => (
+              <div key={s.id} className="p-4 space-y-2 text-xs">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center space-x-2 rtl:space-x-reverse min-w-0">
+                    <Building2 className="w-4 h-4 text-blue-400 shrink-0" />
+                    <span className="font-semibold text-slate-100 text-sm truncate">{s.name}</span>
+                  </div>
+                  <span className="font-mono text-slate-500 shrink-0">#{s.id}</span>
+                </div>
+                <div className="flex items-center justify-between pt-1">
+                  <span className="bg-emerald-500/15 text-emerald-300 border border-emerald-500/25 px-2.5 py-0.5 rounded-full text-[10px] font-semibold">
+                    Actif
+                  </span>
+                  <span className="text-slate-500 font-mono text-[11px]">
+                    {new Date(s.created_at).toLocaleDateString()}
+                  </span>
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+
+        {/* Desktop Table */}
+        <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-xs">
             <thead>
               <tr className="bg-white/3 border-b border-white/8">
@@ -170,7 +212,7 @@ export const ServiceManagementPage: React.FC = () => {
             autoFocus
           />
 
-          <div className="flex items-center justify-end space-x-2 rtl:space-x-reverse pt-4 border-t border-white/8">
+          <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2 pt-4 border-t border-white/8">
             <Button
               type="button"
               variant="secondary"

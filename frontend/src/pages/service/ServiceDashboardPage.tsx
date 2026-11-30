@@ -79,7 +79,7 @@ export const ServiceDashboardPage: React.FC<Props> = ({ onNewDeclaration }) => {
             <span className="p-1 rounded bg-brand-500/10 text-brand-400">
               <Activity className="w-4 h-4" />
             </span>
-            <h2 className="text-xl font-bold tracking-tight text-slate-100">
+            <h2 className="text-lg sm:text-xl font-bold tracking-tight text-slate-100">
               {t('dashboard')} — {user?.service?.name || 'Service déclarant'}
             </h2>
           </div>
@@ -88,12 +88,13 @@ export const ServiceDashboardPage: React.FC<Props> = ({ onNewDeclaration }) => {
           </p>
         </div>
 
-        <div className="flex items-center space-x-2.5 rtl:space-x-reverse">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
           <Button
             variant="secondary"
             size="sm"
             onClick={fetchData}
             title="Rafraîchir les données"
+            className="flex-1 sm:flex-none justify-center"
           >
             <RotateCcw
               className={`w-3.5 h-3.5 mr-1.5 ${refreshing ? 'animate-spin text-brand-400' : ''}`}
@@ -105,7 +106,7 @@ export const ServiceDashboardPage: React.FC<Props> = ({ onNewDeclaration }) => {
             variant="primary"
             size="sm"
             onClick={onNewDeclaration}
-            className="bg-brand-600 hover:bg-brand-500 shadow-glow-brand"
+            className="flex-1 sm:flex-none justify-center bg-brand-600 hover:bg-brand-500 shadow-glow-brand"
           >
             <FilePlus className="w-4 h-4 mr-1.5" />
             <span>{t('new_declaration')}</span>
@@ -114,7 +115,7 @@ export const ServiceDashboardPage: React.FC<Props> = ({ onNewDeclaration }) => {
       </div>
 
       {/* KPI Counters (Dark Surface Cards) */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {/* Total Submitted */}
         <div className="bg-[#161b27] border border-white/[0.08] rounded-2xl p-4 shadow-card hover:border-white/[0.16] transition-all">
           <div className="flex items-center justify-between">

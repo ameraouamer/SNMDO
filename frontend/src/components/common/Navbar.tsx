@@ -3,6 +3,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import {
+  Menu,
   Search,
   User as UserIcon,
   ChevronDown,
@@ -12,6 +13,7 @@ import { Badge } from './Badge';
 
 interface NavbarProps {
   onToggleSidebar?: () => void;
+  onOpenMobileMenu?: () => void;
   sidebarCollapsed?: boolean;
   onOpenSearch?: () => void;
   onOpenProfile?: () => void;
@@ -19,6 +21,7 @@ interface NavbarProps {
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
+  onOpenMobileMenu,
   onOpenSearch,
   onOpenProfile,
   onOpenShortcuts,
@@ -73,9 +76,18 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header className="sticky top-0 z-30 h-14 bg-[#111827] border-b border-white/[0.08] flex items-center no-print shrink-0">
-      <div className="flex items-center justify-between w-full px-4">
-        {/* Top-Left: ONLY the user role badge and service name (no logo, no bar icon, no SNMDO text) */}
-        <div className="flex items-center space-x-2.5 rtl:space-x-reverse">
+      <div className="flex items-center justify-between w-full px-3 sm:px-4 gap-2">
+        {/* Top-Left: Mobile drawer trigger + user role badge and service name */}
+        <div className="flex items-center space-x-2 sm:space-x-2.5 rtl:space-x-reverse min-w-0">
+          {onOpenMobileMenu && (
+            <button
+              onClick={onOpenMobileMenu}
+              className="md:hidden p-1.5 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-white/[0.06] transition-colors shrink-0"
+              aria-label="Ouvrir le menu"
+            >
+              <Menu className="w-5 h-5" />
+            </button>
+          )}
           {user && getRoleBadge(user.role)}
           {user?.service?.name && (
             <span className="text-xs text-slate-400 hidden sm:inline truncate max-w-xs">
@@ -100,8 +112,17 @@ export const Navbar: React.FC<NavbarProps> = ({
           </button>
         )}
 
-        {/* Right Tools: Language & Interactive User Profile Dropdown */}
-        <div className="flex items-center space-x-3 rtl:space-x-reverse">
+        {/* Right Tools: Mobile Search, Language & Interactive User Profile Dropdown */}
+        <div className="flex items-center space-x-2 sm:space-x-3 rtl:space-x-reverse shrink-0">
+          {onOpenSearch && (
+            <button
+              onClick={onOpenSearch}
+              className="md:hidden p-1.5 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-400 hover:text-slate-100 hover:bg-white/[0.08] transition-colors"
+              aria-label="Rechercher"
+            >
+              <Search className="w-4 h-4" />
+            </button>
+          )}
           <LanguageSwitcher />
 
           {user && (
