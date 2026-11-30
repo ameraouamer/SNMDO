@@ -2,7 +2,7 @@ import { apiRequest } from './api';
 import { AuthResponse, User, Service } from '../types/user';
 
 export const authService = {
-  login: async (email: string, password: str): Promise<AuthResponse> => {
+  login: async (email: string, password: string): Promise<AuthResponse> => {
     return apiRequest<AuthResponse>('/users/login-json', {
       method: 'POST',
       body: JSON.stringify({ email, password }),
@@ -31,7 +31,7 @@ export const authService = {
   createUser: async (userData: {
     email: string;
     full_name: string;
-    password: str;
+    password: string;
     role: string;
     service_id?: number | null;
   }): Promise<User> => {
